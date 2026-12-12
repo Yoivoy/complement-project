@@ -74,7 +74,7 @@ git push origin feature/algo
 | PR 冲突提示网页截图 | `assets/conflict_before.png` | 提交前补充 |
 | VS Code 冲突标记解决截图 | `assets/conflict_resolved.png` | 提交前补充 |
 | 合并后的分支图 / Commit 记录 | `assets/git_history.png` | 提交前补充 |
-| 程序运行截图 | `assets/运行截图.png` | 提交前补充 |
+| 程序运行截图 | `运行截图.png` | 已上传到仓库根目录 |
 
 ## 5. 冲突解决说明（可写入汇报）
 
