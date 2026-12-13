@@ -209,15 +209,34 @@ def create_ui(root):
     entry_b = tk.Entry(form, font=("Consolas", 14), width=12, justify="center")
     entry_b.grid(row=0, column=5, padx=6)
 
+    btn_row = tk.Frame(root)
+    btn_row.pack(pady=12)
+
+    def clear_form():
+        entry_a.delete(0, tk.END)
+        entry_b.delete(0, tk.END)
+        output_box.delete("1.0", tk.END)
+        entry_a.focus_set()
+
     run_button = tk.Button(
-        root, text="开始计算", font=("Microsoft YaHei", 13, "bold"),
+        btn_row, text="开始计算", font=("Microsoft YaHei", 13, "bold"),
         bg="#2563eb", fg="white", activebackground="#1d4ed8",
-        command=lambda: on_calculate(output_box), width=16, height=1
+        command=lambda: on_calculate(output_box), width=14, height=1
     )
-    run_button.pack(pady=12)
+    run_button.pack(side=tk.LEFT, padx=6)
+
+    clear_button = tk.Button(
+        btn_row, text="清空", font=("Microsoft YaHei", 12),
+        bg="#e5e7eb", fg="#111827", activebackground="#d1d5db",
+        command=clear_form, width=10, height=1
+    )
+    clear_button.pack(side=tk.LEFT, padx=6)
+
+    root.bind("<Return>", lambda event: on_calculate(output_box))
+    root.bind("<KP_Enter>", lambda event: on_calculate(output_box))
 
     output_box = scrolledtext.ScrolledText(
-        root, font=("Consolas", 12), wrap=tk.WORD, width=86, height=22,
+        root, font=("Consolas", 12), wrap=tk.WORD, width=86, height=19,
         bg="#f8fafc", fg="#1f2937"
     )
     output_box.pack(padx=20, pady=10, fill=tk.BOTH, expand=True)
@@ -226,6 +245,7 @@ def create_ui(root):
                    font=("Microsoft YaHei", 10), fg="#6b7280")
     tip.pack(pady=6)
     return output_box
+
 
 
 if __name__ == "__main__":
