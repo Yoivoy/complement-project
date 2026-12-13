@@ -183,6 +183,7 @@ def on_calculate(output_box):
 
 def create_ui(root):
     """创建 Tkinter 界面：两个输入框、运算符下拉框、按钮、步骤文本框。"""
+    # 成员 B（赵连强）：负责输入框、运算符下拉框、计算按钮和输出文本框的界面布局。
     root.title("补码加减法演示器")
     root.geometry("760x620")
     root.resizable(False, False)
