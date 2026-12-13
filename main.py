@@ -46,13 +46,14 @@ def complement_to_decimal(complement, bits=BITS):
 def is_within_range(value):
     """判断十进制整数是否在 8 位补码表示范围内"""
     return MIN_VALUE <= value <= MAX_VALUE
+    
 def validate_input(text):
     """校验输入是否为 8 位补码可表示的十进制整数。"""
     try:
         value = int(str(text).strip())
     except (TypeError, ValueError):
         return False, "请输入整数，不能是小数、文字或空内容。"
-    if not is_within_range（value）
+    if not is_within_range(value):
         return False, f"输入超出 8 位补码范围：{MIN_VALUE} ~ {MAX_VALUE}。"
     return True, value
 def overflow_status(sign_a, sign_b, sign_res):
