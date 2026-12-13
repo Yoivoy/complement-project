@@ -39,13 +39,14 @@ def main():
     check_case(5, -128, -1, "加法", 127, True)
     check_case(6, 5, 3, "减法", 2, False)
     check_case(7, -5, 3, "减法", -8, False)
-
+    check_case(8, -128, 1, "减法", 127, True)
     # 输入范围与格式校验
     check_invalid(8, 128)
     check_invalid(9, -129)
     check_invalid(10, "abc")
     check_invalid(11, "")
-
+    check_invalid(12, "12.5")
+    check_invalid(13, "   ")
     print("\n全部回归测试通过。")
 
 
