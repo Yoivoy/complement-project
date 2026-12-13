@@ -43,17 +43,21 @@ def complement_to_decimal(complement, bits=BITS):
         value = value - (1 << bits)
     return value
 
-
+def is_within_range(value):
+    """判断十进制整数是否在 8 位补码表示范围内"""
+    return MIN_VALUE <= value <= MAX_VALUE
 def validate_input(text):
     """校验输入是否为 8 位补码可表示的十进制整数。"""
     try:
         value = int(str(text).strip())
     except (TypeError, ValueError):
         return False, "请输入整数，不能是小数、文字或空内容。"
-    if value < MIN_VALUE or value > MAX_VALUE:
+    if not is_within_range（value）
         return False, f"输入超出 8 位补码范围：{MIN_VALUE} ~ {MAX_VALUE}。"
     return True, value
-
+def overflow_status(sign_a, sign_b, sign_res):
+    """判断补码加法是否溢出：同号相加后结果符号改变则溢出"""
+    return sign_a == sign_b and sign_a != sign_res
 
 def calc_buma(num1, num2, op, bits=BITS):
     """
@@ -82,7 +86,7 @@ def calc_buma(num1, num2, op, bits=BITS):
     # 减法：a - b 等价于 a + (-b)，先求 -b 的补码
     if op == "减法":
         negative_b = -b
-        if negative_b < MIN_VALUE or negative_b > MAX_VALUE:
+        if not is_within_range(negative_b):
             return {
                 "valid": False,
                 "message": f"减去 {b} 等价于加上 {negative_b}，超出 8 位补码范围。",
@@ -132,7 +136,7 @@ def calc_buma(num1, num2, op, bits=BITS):
     sign_b = complement_b[0]
     sign_result = sum_complement[0]
     # 两个补码加数符号相同，但结果符号不同，说明发生溢出
-    overflow = sign_a == sign_b and sign_result != sign_a
+    overflow = overflow_status(sign_a, sign_b, sign_result)
     reason = (
         "两个加数符号相同，结果符号不同，因此发生溢出。"
         if overflow
