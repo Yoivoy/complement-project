@@ -4,10 +4,11 @@
 功能：输入两个十进制整数，选择加法或减法，用 8 位二进制补码完成运算，
 并在界面中分步骤展示：补码转换 -> 逐位相加 -> 溢出判断 -> 输出结果。
 
-模块分工说明（对应团队任务书）：
-- 成员B（UI）：create_ui() 及 Tkinter 控件布局。
-- 成员C（算法）：to_twos_complement()、negate_complement()、calc_buma()。
-- 成员D（测试）：validate_input() 与下方 TEST_CASES 中的经典案例。
+模块分工说明（按真实 PR 记录）：
+- 赵连强（UI，PR #4）：create_ui()、清空按钮、按钮行布局、回车和小键盘回车绑定。
+- 高天翔（算法，PR #5）：is_within_range()、overflow_status() 抽取，配合补码转换、取负和加减法主逻辑。
+- 周世愿（测试，PR #3）：test_algorithm.py 中的正常、溢出和非法输入回归用例。
+- 宋奥祥（文档，PR #2/#6）：需求设计文档和 README 测试说明。
 """
 
 import tkinter as tk

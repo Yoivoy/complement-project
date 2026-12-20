@@ -20,6 +20,7 @@
 | #5 | `feature/gao-algo` | 高天翔 `gaotianxiang352` | 抽取范围校验和溢出判断函数；先修复中文括号和英文冒号导致的语法错误 | `fadf31f`、`32fcb27` | `9d44f0f` | 已合并 |
 | #6 | `docs/song-readme-conflict` | 宋奥祥 `WWA598` | 补充 README 回归测试说明 | `e34ee8c` | `549739c` | 已合并 |
 | #7 | `docs/zhou-readme-conflict` | 周世愿 `zhoushiyuan-art` | 补充 README 回归用例数量说明，并解决与 PR #6 产生的 README 冲突 | `2d4b058`、`0353256` | `86202d8` | 已合并 |
+| #8 | `docs/final-conflict-record` | 组长 `Yoivoy` | 将旧的 `main.py` 注释冲突草稿替换为 PR #6/#7 README 真实冲突记录 | `ac84843` | `31c80d2` | 已合并 |
 
 ## 3. README 冲突的真实过程
 
@@ -70,5 +71,3 @@ Merge branch 'main' into docs/zhou-readme-conflict
 ## 7. 记录说明
 
 早期草稿中曾设想过“两名成员同时修改 `main.py` 注释并在本地解决冲突”的方案，但该方案没有真实发生。本项目最终真实发生并记录在案的，是 PR #6 与 PR #7 同时修改 README 同一行测试说明所引发的合并冲突；冲突在 GitHub 网页分支合并中解决，并通过 PR #7 合并回 `main`。
-
-> （注：部分内容由豆包 AI 生成）
