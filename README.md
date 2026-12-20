@@ -37,7 +37,7 @@ python main.py
 python3 main.py
 ```
 
-3. 本地回归测试（不启动图形界面）：
+3. 本地回归测试（不启动图形界面）：当前共13个回归用例，包括8个有益计算/溢出用例和5个非法输入用例。
 
 ```bash
 python3 test_algorithm.py
