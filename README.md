@@ -36,8 +36,7 @@ python main.py
 ```bash
 python3 main.py
 ```
-
-3. 本地回归测试（不启动图形界面）：运行 test_algorithm.py，检查补码加减法、溢出和非法输入。
+3. 本地回归测试（不启动图形界面）：当前共 13 个回归用例，包括 8 个有效计算/溢出用例和 5 个非法输入用例；运行 test_algorithm.py 可检查补码加减法、溢出和非法输入。
 
 ```bash
 python3 test_algorithm.py
