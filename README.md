@@ -37,7 +37,7 @@ python main.py
 python3 main.py
 ```
 
-3. 本地回归测试（不启动图形界面）：
+3. 本地回归测试（不启动图形界面）：运行 test_algorithm.py，检查补码加减法、溢出和非法输入。
 
 ```bash
 python3 test_algorithm.py
